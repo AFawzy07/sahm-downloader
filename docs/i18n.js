@@ -74,7 +74,7 @@
     "بيشتغل على أنهي أنظمة؟": "Which systems does it run on?",
     "حاليًا على ويندوز ١٠ و١١.": "Windows 10 and 11 for now.",
     "إزاي أحدّث البرنامج؟": "How do I update the app?",
-    "حمّل آخر إصدار من الصفحة دي وثبّته فوق القديم. تحميلاتك وإعداداتك بتفضل زي ما هي.": "Download the latest version from this page and install it over the old one. Your downloads and settings stay as they are.",
+    "من جوه البرنامج: افتح «عن سهم» من قائمة الأدوات ودوس «حدّث دلوقتي»، وسهم كمان بيقولك لوحده لما تنزل نسخة جديدة. أو حمّل آخر إصدار من الصفحة دي وثبّته فوق القديم. تحميلاتك وإعداداتك بتفضل زي ما هي.": "Inside the app: open \"About Sahm\" from the Tools menu and click \"Update now\". Sahm also tells you on its own when a new version is out. Or download the latest version from this page and install it over the old one. Your downloads and settings stay as they are.",
     "هل الملف آمن؟": "Is the file safe?",
     "نزّل البرنامج من الموقع ده أو من صفحة GitHub الرسمية بس. كل إصدار منشور على GitHub Releases.": "Only download Sahm from this site or its official GitHub page. Every version is published on GitHub Releases.",
     "جاهز تحمّل أسرع؟": "Ready to download faster?",
