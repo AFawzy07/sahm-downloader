@@ -14,15 +14,17 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="styles.css">
+  <script>try{var t=localStorage.getItem("sahm-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+  <script src="i18n.js"></script>
 </head>
 <body>
-<div dir="rtl" style="background: var(--canvas); color: var(--text); font-family: var(--font); font-size: 17px; line-height: 1.7">
+<div data-page dir="rtl" style="background: var(--canvas); color: var(--text); font-family: var(--font); font-size: 17px; line-height: 1.7">
 <a class="skip" href="#main">تخطّي للمحتوى</a>
 <header style="background: var(--surface); border-bottom: 1px solid var(--border)">
 <div style="max-width: 1160px; margin: 0 auto; padding-left: 24px; padding-right: 24px; padding-top: 12px; padding-bottom: 12px; display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: center; justify-content: space-between">
 <a href="#top" style="display: flex; gap: 10px; align-items: center; font-size: 22px; font-weight: 700"><svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#2352D9"></rect><rect x="13" y="5" width="6" height="4" rx="1" fill="#A9C0FF"></rect><path d="M13 11h6v6h6.5L16 27 6.5 17H13z" fill="#fff"></path></svg>سهم</a>
 <nav aria-label="القائمة الرئيسية" style="display: flex; flex-wrap: wrap; gap: 4px 28px; font-size: 16px"><a href="#features">المميزات</a><a href="#how">إزاي تبدأ</a><a href="#changelog">التحديثات</a><a href="#faq">أسئلة شائعة</a></nav>
-<a href="#download" style="background: var(--primary); color: var(--on-primary); font-weight: 600; padding: 12px 24px; border-radius: 8px; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px; padding: 8px 18px; color: var(--on-primary)">حمّل مجانًا</a>
+<div class="tools"><a href="#download" style="background: var(--primary); color: var(--on-primary); font-weight: 600; padding: 12px 24px; border-radius: 8px; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px; padding: 8px 18px; color: var(--on-primary)">حمّل مجانًا</a><button type="button" class="tbtn" data-lang-toggle>EN</button><button type="button" class="tbtn" data-theme-toggle aria-label="الوضع الداكن"></button></div>
 </div></header>
 <main id="main">
 <section id="top" style="max-width: 1160px; margin: 0 auto; padding-left: 24px; padding-right: 24px; padding-top: 72px; padding-bottom: 32px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 20px">

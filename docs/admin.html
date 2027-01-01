@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>تسجيل الدخول</title>
+  <meta name="theme-color" content="#2352D9">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script>try{var t=localStorage.getItem("sahm-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+  <script src="i18n.js"></script>
+  <style>
+    body { background: var(--canvas); color: var(--text); font-family: var(--font); margin: 0; }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 32px 20px 60px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 20px; }
+    .login { max-width: 360px; margin: 60px auto; text-align: center; }
+    .logo { width: 52px; height: 52px; border-radius: 12px; background: var(--primary); color: var(--on-primary); display: flex; align-items: center; justify-content: center; margin: 0 auto 10px; }
+    .login input { width: 100%; box-sizing: border-box; height: 44px; border: 1px solid var(--border); border-radius: 8px; padding: 0 12px; margin-bottom: 10px; background: var(--surface); color: var(--text); font: inherit; }
+    .btn { height: 44px; border: 0; border-radius: 8px; background: var(--primary); color: var(--on-primary); font: inherit; font-weight: 600; cursor: pointer; padding: 0 18px; }
+    .btn.ghost { background: transparent; color: var(--primary); height: 36px; }
+    .err { color: #C4302B; font-size: 14px; min-height: 20px; margin: 6px 0 0; }
+    .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; gap: 12px; }
+    .top h1 { margin: 0; font-size: 24px; }
+    .muted { color: var(--muted); }
+    .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 14px; }
+    .metric { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+    .metric p { margin: 0; }
+    .metric .v { font-size: 28px; font-weight: 600; margin-top: 4px; }
+    .chart { display: flex; align-items: flex-end; gap: 3px; height: 140px; margin-top: 12px; }
+    .bar { flex: 1; background: var(--primary); border-radius: 3px 3px 0 0; min-height: 2px; }
+    .axis { display: flex; justify-content: space-between; font-size: 12px; margin-top: 6px; }
+    .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; margin-top: 14px; }
+    table { width: 100%; border-collapse: collapse; font-size: 15px; }
+    td { padding: 7px 0; border-bottom: 1px solid var(--border); }
+    td.n { text-align: end; font-variant-numeric: tabular-nums; }
+    h2 { font-size: 17px; margin: 0 0 6px; }
+  </style>
+</head>
+<body>
+<div class="wrap" data-page dir="rtl">
+  <div class="tools" style="justify-content:flex-end"><button type="button" class="tbtn" data-lang-toggle>EN</button><button type="button" class="tbtn" data-theme-toggle aria-label="الوضع الداكن"></button></div>
+  <form class="card login" id="login" hidden>
+    <div class="logo" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12m0 0l-5-5m5 5l5-5M5 20h14"/></svg></div>
+    <h1 style="font-size:20px;margin:0 0 16px">تسجيل الدخول</h1>
+    <label class="sr" for="email" style="display:none">الإيميل</label>
+    <input id="email" type="email" autocomplete="username" placeholder="الإيميل" required dir="ltr">
+    <label class="sr" for="password" style="display:none">الباسورد</label>
+    <input id="password" type="password" autocomplete="current-password" placeholder="الباسورد" required dir="ltr">
+    <button class="btn" type="submit" style="width:100%">دخول</button>
+    <p class="err" id="loginErr" aria-live="polite"></p>
+  </form>
+
+  <main id="dash" hidden>
+    <div class="top">
+      <h1>الإحصائيات</h1>
+      <div><span class="muted" id="updated"></span> <button class="btn ghost" id="refresh" type="button">تحديث</button><button class="btn ghost" id="logout" type="button">خروج</button></div>
+    </div>
+    <p class="err" id="dashErr" aria-live="polite"></p>
+    <div class="metrics">
+      <div class="metric"><p class="muted">نشطين النهارده</p><p class="v" id="mToday">—</p></div>
+      <div class="metric"><p class="muted">نشطين آخر 7 أيام</p><p class="v" id="mWeek">—</p></div>
+      <div class="metric"><p class="muted">نشطين آخر 30 يوم</p><p class="v" id="mMonth">—</p></div>
+      <div class="metric"><p class="muted">تحميلات البرنامج</p><p class="v" id="mDownloads">—</p></div>
+    </div>
+    <p class="muted" id="mMore" style="margin:0 0 14px"></p>
+    <section class="card">
+      <h2>النشطين كل يوم · آخر 30 يوم</h2>
+      <div class="chart" id="chart" role="img" aria-label=""></div>
+      <div class="axis muted"><span id="axStart"></span><span id="axEnd"></span></div>
+    </section>
+    <div class="grid2">
+      <section class="card"><h2>النسخ المستخدمة · آخر 7 أيام</h2><table id="versions"></table></section>
+      <section class="card"><h2>التحميلات لكل إصدار · GitHub</h2><table id="releases"></table></section>
+    </div>
+    <p class="muted" style="font-size:13px;margin-top:16px">النشطين = الأجهزة اللي فتحت سهم في اليوم ده، من نسخة 2.14.0 وأحدث، واللي ما قفلتش «إحصائيات الاستخدام». التاريخ بتوقيت UTC.</p>
+  </main>
+</div>
+<script src="admin.js"></script>
+</body>
+</html>

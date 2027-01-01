@@ -19,8 +19,29 @@
   --font: "Segoe UI", "IBM Plex Sans Arabic", system-ui, sans-serif;
   color-scheme: light;
 }
+:root[data-theme="light"] { color-scheme: light; }
+/* dark: the visitor's choice (data-theme) wins; with no choice it follows the system */
+:root[data-theme="dark"] {
+  --canvas: #1B1D22;
+  --surface: #23262C;
+  --surface-alt: #1F2126;
+  --selected: #2A3757;
+  --border: #373C46;
+  --text: #EEF0F4;
+  --muted: #AEB5C2;
+  --primary: #8AA9FF;
+  --on-primary: #0C1735;
+  --primary-soft: #27324F;
+  --primary-ink: #A5BDFF;
+  --success: #58CA93;
+  --success-soft: #1E3A2E;
+  --paused: #F6A954;
+  --paused-soft: #463421;
+  --track: #383D48;
+    color-scheme: dark;
+}
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
   --canvas: #1B1D22;
   --surface: #23262C;
   --surface-alt: #1F2126;
@@ -57,3 +78,7 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--primary); outl
 .release-notes { color: var(--muted); overflow-wrap: anywhere; }
 .release-notes p { margin: 4px 0 0; }
 .muted { color: var(--muted); margin: 0; }
+.tools { display: flex; gap: 8px; align-items: center; }
+.tbtn { height: 40px; min-width: 40px; padding: 0 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+.tbtn:hover { background: var(--surface-alt); }
+.tbtn:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
